@@ -1,0 +1,94 @@
+{
+  "_note": "动作注册表：第 0 步的「动作—重要关节—判据—机位」映射。判据本体在 criteria.json。",
+  "cameras": [
+    {"id": "正侧90", "name": "正侧 90°", "hint": "手机与身体侧面垂直，能看到整条躯干与腿的侧影"},
+    {"id": "正面0", "name": "正面 0°", "hint": "手机正对人体正前方，能看到左右对称与膝盖朝向"},
+    {"id": "背面180", "name": "背面 180°", "hint": "手机在人体正后方，看背线与肩胛"},
+    {"id": "斜前45", "name": "斜前 45°", "hint": "介于侧面与正面之间，折中机位"},
+    {"id": "头顶位", "name": "头顶位", "hint": "手机高于头顶俯拍，看轨迹是否垂直"}
+  ],
+  "actions": [
+    {
+      "id": "squat",
+      "name": "深蹲",
+      "en": "Squat",
+      "focus": "膝、髋、踝三处的对线与下蹲深度，以及躯干前倾是否失控",
+      "key_joints": ["left_hip", "right_hip", "left_knee", "right_knee", "left_ankle", "right_ankle"],
+      "driver": "hip_y",
+      "driver_desc": "髋关节高度（一次上下起伏 = 一次重复）",
+      "cycles_per_set": 6,
+      "cameras": {"recommended": ["正侧90"], "acceptable": ["斜前45"], "not_suitable": ["正面0", "背面180", "头顶位"]},
+      "shooting": [
+        "手机架在髋关节高度，正侧 90°，距离 2.5–3.5 米，把全身（含脚）都放进画面",
+        "人侧对镜头站立，脚尖朝画面的左或右，不要朝镜头",
+        "开头先自然站立 3 秒，再双手前平举 2 秒（这 5 秒用来量你的骨长）",
+        "然后连续做 6 次完整深蹲：下去 2 秒、上来 2 秒，中间不要长时间停",
+        "背景尽量干净，别穿与背景同色的宽松裤子；镜子前拍摄请侧开 15° 避开镜像"
+      ]
+    },
+    {
+      "id": "deadlift",
+      "name": "硬拉",
+      "en": "Deadlift",
+      "focus": "腰背是否保持中立、髋铰链是否做出来",
+      "key_joints": ["left_shoulder", "right_shoulder", "left_hip", "right_hip", "left_knee", "right_knee"],
+      "driver": "hip_y",
+      "driver_desc": "髋关节高度（每次起身落地 = 一次重复）",
+      "cycles_per_set": 5,
+      "cameras": {"recommended": ["正侧90"], "acceptable": ["斜前45"], "not_suitable": ["正面0", "头顶位"]},
+      "shooting": [
+        "手机架在髋关节高度，正侧 90°，距离 3 米左右，全身入画",
+        "开头站立 3 秒 + 双手前平举 2 秒做标定",
+        "连续做 5 次完整硬拉，每次回到地面再起"
+      ]
+    },
+    {
+      "id": "bench",
+      "name": "卧推",
+      "en": "Bench press",
+      "focus": "杠铃落点与行程、肘部外展角度",
+      "key_joints": ["left_shoulder", "right_shoulder", "left_elbow", "right_elbow", "left_wrist", "right_wrist"],
+      "driver": "wrist_y",
+      "driver_desc": "手腕高度（每次下放再推起 = 一次重复）",
+      "cycles_per_set": 5,
+      "cameras": {"recommended": ["正侧90"], "acceptable": ["斜前45"], "not_suitable": ["背面180", "头顶位"]},
+      "shooting": [
+        "手机架在卧推凳侧面、与胸口同高，正侧 90°，把肩到手腕都拍进来",
+        "开头坐起站立 3 秒 + 双手前平举 2 秒做标定",
+        "连续做 5 次完整卧推，每次轻触胸口再推起"
+      ]
+    },
+    {
+      "id": "pullup",
+      "name": "引体向上",
+      "en": "Pull-up",
+      "focus": "左右肩胛是否对称、有没有靠摆腰借力",
+      "key_joints": ["left_shoulder", "right_shoulder", "left_elbow", "right_elbow", "left_hip", "right_hip"],
+      "driver": "hip_y",
+      "driver_desc": "身体重心高度（每次上升再下放 = 一次重复）",
+      "cycles_per_set": 5,
+      "cameras": {"recommended": ["正面0"], "acceptable": ["背面180"], "not_suitable": ["正侧90", "头顶位"]},
+      "shooting": [
+        "手机架在胸口高度、正对人体，距离 3–4 米，把头顶到脚都拍进来",
+        "开头站立 3 秒 + 双手前平举 2 秒做标定",
+        "连续做 5 次完整引体，下放到手臂伸直"
+      ]
+    },
+    {
+      "id": "press",
+      "name": "过头推举",
+      "en": "Overhead press",
+      "focus": "有没有靠塌腰后仰借力、杠铃是否在头顶正上方",
+      "key_joints": ["left_shoulder", "right_shoulder", "left_elbow", "right_elbow", "left_hip", "right_hip"],
+      "driver": "wrist_y",
+      "driver_desc": "手腕高度（每次推起再下放 = 一次重复）",
+      "cycles_per_set": 5,
+      "cameras": {"recommended": ["正面0"], "acceptable": ["正侧90"], "not_suitable": ["头顶位"]},
+      "shooting": [
+        "手机架在胸口高度、正对人体，距离 3 米，拍进手举起来之后的高度",
+        "开头站立 3 秒 + 双手前平举 2 秒做标定",
+        "连续做 5 次过头推举，顶端手臂伸直"
+      ]
+    }
+  ]
+}

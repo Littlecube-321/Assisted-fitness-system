@@ -1,0 +1,27 @@
+{
+  "demo_squat_side.npz": {
+    "order": 1,
+    "action": "squat",
+    "camera": "正侧90",
+    "note": "合成示范：正侧 90° 深蹲 6 次，蹲得不够深、躯干前倾偏大，腕肘有偶然遮挡"
+  },
+  "demo_squat_front.npz": {
+    "order": 2,
+    "action": "squat",
+    "camera": "正面0",
+    "note": "合成示范：正面 0° 深蹲，最低点双膝每次都被躯干挡住——用来演示「补不回来」与拒答"
+  },
+  "real_test1.npz": {
+    "order": 3,
+    "action": "squat",
+    "camera": "正侧90",
+    "note": "真实拍摄的一段（Sapiens2 推理产物），标定段不在开头，只用于试跑"
+  },
+  "video_test1.npz": {
+    "action": "deadlift",
+    "camera": "正侧90",
+    "note": "健身房真实硬拉视频（26 秒，1 次动作），由 Sapiens2 自动提取",
+    "order": 90,
+    "source_video": "test1.mp4"
+  }
+}

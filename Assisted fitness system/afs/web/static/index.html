@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>辅助健身动作评估系统</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="top">
+  <h1>辅助健身动作评估系统</h1>
+  <span class="sub">看得见就报数，看不见就说清为什么、并告诉你怎么重拍</span>
+  <span class="ver" id="ver">v–</span>
+</div>
+
+<div class="wrap">
+  <aside class="side">
+    <h2>① 选视频（或现成的骨骼序列）</h2>
+
+    <details class="video" id="videoBox" open>
+      <summary>视频 → 骨骼：丢一个 mp4 进来</summary>
+      <div class="field" style="margin-top:10px">
+        <label>视频文件</label>
+        <select id="video"></select>
+      </div>
+      <button class="btn-ghost" id="extract">从视频提取骨骼</button>
+      <div class="hint" id="sapiensTip" style="margin-top:8px"></div>
+      <div class="prog" id="prog" hidden>
+        <div class="bar"><i id="barI"></i></div>
+        <div class="hint" id="progMsg"></div>
+      </div>
+      <div class="drop" id="drop">把 mp4 拖到这里，或点一下选文件</div>
+      <input type="file" id="pick" accept="video/*" hidden>
+    </details>
+
+    <div class="field" style="margin-top:14px">
+      <label>骨骼序列文件（samples 目录，已提取好的）</label>
+      <select id="file"></select>
+      <div class="hint" id="fileNote" style="margin-top:8px;padding:8px 10px"></div>
+    </div>
+
+    <div class="field">
+      <label>动作</label>
+      <select id="action"></select>
+    </div>
+    <div class="field">
+      <label>机位</label>
+      <select id="camera"></select>
+    </div>
+    <button class="btn-main" id="go">开始分析</button>
+    <div class="hint" id="shoot">选好动作后，这里会显示这个动作的重点与推荐机位。</div>
+  </aside>
+
+  <main class="main">
+    <section class="card" id="placeholder">
+      <div class="empty">
+        左边选一段骨骼序列，点「开始分析」。<br>
+        先用自带的 <b>demo_squat_side.npz</b> 试一次，那是侧视深蹲的示范数据。
+      </div>
+    </section>
+
+    <section class="card" id="verdictCard" hidden>
+      <div class="verdict">
+        <div class="level" id="level">–</div>
+        <div class="headline" id="headline"></div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="toolbar">
+        <button class="btn-ghost" id="export">导出报告 JSON</button>
+        <button class="btn-ghost" id="copy">复制文字摘要</button>
+        <span class="small" id="exportTip"></span>
+      </div>
+    </section>
+
+    <section class="card" id="errCard" hidden>
+      <h3>先说最该改的 <span class="tag" id="errTag"></span></h3>
+      <div id="errors"></div>
+      <div class="soft" id="soft"></div>
+    </section>
+
+    <section class="card" id="retakeCard" hidden>
+      <h3>拍不到的部分怎么办 <span class="tag">拒答 + 重拍指引</span></h3>
+      <div id="retakes"></div>
+    </section>
+
+    <section class="card" id="critCard" hidden>
+      <h3>逐条判据 <span class="tag" id="critTag"></span></h3>
+      <table>
+        <colgroup>
+          <col style="width:20%"><col style="width:9%"><col style="width:13%">
+          <col style="width:17%"><col style="width:16%"><col>
+        </colgroup>
+        <thead><tr>
+          <th>判据</th><th>平面</th><th>结论</th><th>实测</th><th>参考</th><th>说明</th>
+        </tr></thead>
+        <tbody id="critBody"></tbody>
+      </table>
+    </section>
+
+    <section class="card" id="jointCard" hidden>
+      <h3>逐关节评级 <span class="tag">可见性 × 可补性 × 可信度</span></h3>
+      <table>
+        <colgroup>
+          <col style="width:13%"><col style="width:17%"><col style="width:8%">
+          <col style="width:9%"><col style="width:12%"><col style="width:9%">
+          <col style="width:9%"><col>
+        </colgroup>
+        <thead><tr>
+          <th>关节</th><th>类别</th><th>等级</th><th>看得清</th><th>系统性缺失</th><th>标定质量</th><th>形态</th><th>依据</th>
+        </tr></thead>
+        <tbody id="jointBody"></tbody>
+      </table>
+    </section>
+
+    <section class="card" id="heatCard" hidden>
+      <h3>相位 × 关节：每个相位看清了几次 <span class="tag">这才是「能不能补」的分水岭</span></h3>
+      <div class="axis"><span>0 站直</span><span>25%</span><span>50% 最底部</span><span>75%</span><span>100%</span></div>
+      <div class="heat" id="heat"></div>
+      <div class="legend">
+        <span><i style="background:#eef2f6"></i>0 次</span>
+        <span><i style="background:#9fd3c9"></i>一半</span>
+        <span><i style="background:#1f7a6b"></i>每次都看清</span>
+        <span id="heatNote"></span>
+      </div>
+    </section>
+
+    <section class="card" id="cycCard" hidden>
+      <h3>周期与相位 <span class="tag">切得准不准，决定后面能不能补</span></h3>
+      <div id="cycBody"></div>
+    </section>
+
+    <section class="card">
+      <details class="tech">
+        <summary>技术细节（标定、投票数、耗时）</summary>
+        <div class="body" id="techBody"></div>
+      </details>
+    </section>
+  </main>
+</div>
+
+<div class="foot">本系统只给方向性建议，不替代教练与医生；结论里带「拒答」的部分请按提示重拍。</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

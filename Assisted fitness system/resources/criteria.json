@@ -1,0 +1,126 @@
+{
+  "_note": "判据表（12 行 = 5 个动作 11 条主判据 + 1 条弓步变式示例）。参考区间当前为文献先验值，正式版要用素材库 5%–95% 分位替换；字段 ref.dir 的 min=值越大越好、max=值越小越好、range=落在区间内才算合格。",
+  "ref_source": "文献先验（待素材库标定）",
+  "criteria": [
+    {
+      "id": "SQ_DEPTH", "action": "squat", "name": "下蹲深度", "metric": "squat_depth",
+      "unit": "×股骨长", "plane": "矢状面", "role": "主判据",
+      "groups": [["left_hip", "left_knee"], ["right_hip", "right_knee"]],
+      "cameras": {"正侧90": "●", "正面0": "◐", "背面180": "○", "斜前45": "◐", "头顶位": "○"},
+      "columns": {"criterion": true, "injury": false},
+      "ref": {"low": 0.0, "high": null, "dir": "min"},
+      "advice": "depth", "severity": 1, "computable": true,
+      "desc": "最低点时髋是否降到膝的高度或更低；用髋-膝的竖直差除以股骨长，与体型无关。"
+    },
+    {
+      "id": "SQ_KNEECCA", "action": "squat", "name": "膝内扣", "metric": "fppa",
+      "unit": "×大腿长", "plane": "冠状面", "role": "主判据",
+      "groups": [["left_hip", "left_knee", "left_ankle"], ["right_hip", "right_knee", "right_ankle"]],
+      "cameras": {"正侧90": "○", "正面0": "●", "背面180": "◐", "斜前45": "●", "头顶位": "◐"},
+      "columns": {"criterion": true, "injury": true},
+      "ref": {"low": null, "high": 0.06, "dir": "max"},
+      "advice": "fppa", "severity": 3, "computable": true,
+      "desc": "膝盖相对「髋—踝」连线的横向偏移，除以大腿长。正面机位才看得见，是膝前痛的高发原因。"
+    },
+    {
+      "id": "SQ_TORSO", "action": "squat", "name": "躯干前倾", "metric": "torso_incline",
+      "unit": "°", "plane": "矢状面", "role": "主判据",
+      "groups": [["left_shoulder", "left_hip", "left_knee"], ["right_shoulder", "right_hip", "right_knee"]],
+      "cameras": {"正侧90": "●", "正面0": "○", "背面180": "○", "斜前45": "◐", "头顶位": "○"},
+      "columns": {"criterion": true, "injury": true},
+      "ref": {"low": 5, "high": 45, "dir": "range"},
+      "advice": "torso", "severity": 2, "computable": true,
+      "desc": "最低点时躯干与竖直方向的夹角。太直会蹲不下去，太大就是腰在代偿。"
+    },
+    {
+      "id": "DL_SPINE", "action": "deadlift", "name": "脊柱中立", "metric": "hip_angle_min",
+      "unit": "°", "plane": "矢状面", "role": "主判据",
+      "groups": [["left_shoulder", "left_hip", "left_knee"], ["right_shoulder", "right_hip", "right_knee"]],
+      "cameras": {"正侧90": "●", "正面0": "○", "背面180": "○", "斜前45": "◐", "头顶位": "○"},
+      "columns": {"criterion": true, "injury": true},
+      "ref": {"low": 75, "high": null, "dir": "min"},
+      "advice": "spine", "severity": 3, "computable": true,
+      "desc": "肩—髋—膝的夹角在一组里的最小值。小于 75° 说明背塌了，腰椎在前屈负荷下最危险。"
+    },
+    {
+      "id": "DL_BAR", "action": "deadlift", "name": "杠铃垂直轨迹", "metric": null,
+      "unit": "×躯干长", "plane": "矢状面", "role": "主判据",
+      "groups": [["left_wrist", "left_shoulder"], ["right_wrist", "right_shoulder"]],
+      "cameras": {"正侧90": "●", "正面0": "○", "背面180": "○", "斜前45": "◐", "头顶位": "○"},
+      "columns": {"criterion": true, "injury": false},
+      "ref": {"low": null, "high": 0.10, "dir": "max"},
+      "advice": "bar_path", "severity": 2, "computable": false,
+      "desc": "需要检测杠铃本身，仅靠人体关键点算不出来——按「白名单只收能算出数的判据」直接拒答。"
+    },
+    {
+      "id": "BP_TOUCH", "action": "bench", "name": "触胸位置与行程", "metric": "elbow_angle_min",
+      "unit": "°", "plane": "矢状面", "role": "主判据",
+      "groups": [["left_shoulder", "left_elbow", "left_wrist"], ["right_shoulder", "right_elbow", "right_wrist"]],
+      "cameras": {"正侧90": "●", "正面0": "○", "背面180": "○", "斜前45": "◐", "头顶位": "○"},
+      "columns": {"criterion": true, "injury": false},
+      "ref": {"low": 70, "high": 105, "dir": "range"},
+      "advice": "touch", "severity": 2, "computable": true,
+      "desc": "最低点肘角。太大＝没放到胸口（半程），太小＝肘过度折叠、肩压力大。"
+    },
+    {
+      "id": "BP_FLARE", "action": "bench", "name": "肘部外展角", "metric": "shoulder_abduction",
+      "unit": "°", "plane": "冠状面", "role": "主判据",
+      "groups": [["left_shoulder", "left_elbow", "left_hip"], ["right_shoulder", "right_elbow", "right_hip"]],
+      "cameras": {"正侧90": "◐", "正面0": "●", "背面180": "○", "斜前45": "●", "头顶位": "◐"},
+      "columns": {"criterion": true, "injury": true},
+      "ref": {"low": 40, "high": 80, "dir": "range"},
+      "advice": "flare", "severity": 2, "computable": true,
+      "desc": "上臂与躯干的夹角。90° 摊开是肩峰撞击的典型诱因。"
+    },
+    {
+      "id": "PU_SCAP", "action": "pullup", "name": "肩胛对称", "metric": "shoulder_y_asym",
+      "unit": "×肩宽", "plane": "冠状面", "role": "主判据",
+      "groups": [["left_shoulder", "right_shoulder"]],
+      "cameras": {"正侧90": "○", "正面0": "●", "背面180": "●", "斜前45": "◐", "头顶位": "○"},
+      "columns": {"criterion": true, "injury": true},
+      "ref": {"low": null, "high": 0.06, "dir": "max"},
+      "advice": "scap", "severity": 1, "computable": true,
+      "desc": "左右肩的竖直高度差除以肩宽。一侧先起＝那一侧在代偿。"
+    },
+    {
+      "id": "PU_SWING", "action": "pullup", "name": "摆动与腰椎代偿", "metric": "torso_sway",
+      "unit": "°", "plane": "矢状面", "role": "主判据",
+      "groups": [["left_shoulder", "left_hip"], ["right_shoulder", "right_hip"]],
+      "cameras": {"正侧90": "●", "正面0": "◐", "背面180": "○", "斜前45": "◐", "头顶位": "○"},
+      "columns": {"criterion": true, "injury": true},
+      "ref": {"low": null, "high": 12, "dir": "max"},
+      "advice": "swing", "severity": 2, "computable": true,
+      "desc": "一次重复里躯干与竖直方向夹角的变化幅度。摆动借力会让背部和肩失去张力。"
+    },
+    {
+      "id": "OP_LUMBAR", "action": "press", "name": "腰椎代偿", "metric": "torso_lean_back",
+      "unit": "°", "plane": "矢状面", "role": "主判据",
+      "groups": [["left_shoulder", "left_hip"], ["right_shoulder", "right_hip"]],
+      "cameras": {"正侧90": "●", "正面0": "○", "背面180": "○", "斜前45": "◐", "头顶位": "○"},
+      "columns": {"criterion": true, "injury": true},
+      "ref": {"low": null, "high": 10, "dir": "max"},
+      "advice": "lumbar", "severity": 3, "computable": true,
+      "desc": "推起时躯干向后仰的角度。超过 10° 基本就是靠塌腰把重量顶上去。"
+    },
+    {
+      "id": "OP_BAR", "action": "press", "name": "杠铃在头正上方", "metric": "wrist_overhead",
+      "unit": "×躯干长", "plane": "冠状面", "role": "主判据",
+      "groups": [["left_wrist", "left_shoulder"], ["right_wrist", "right_shoulder"]],
+      "cameras": {"正侧90": "◐", "正面0": "●", "背面180": "○", "斜前45": "●", "头顶位": "●"},
+      "columns": {"criterion": true, "injury": false},
+      "ref": {"low": null, "high": 0.10, "dir": "max"},
+      "advice": "overhead", "severity": 2, "computable": true,
+      "desc": "顶端手腕相对肩的水平偏移（用腕点近似杠铃）。偏太多就是没在头顶正上方完成。"
+    },
+    {
+      "id": "LG_ALIGN", "action": "lunge", "name": "膝踝对线", "metric": "fppa",
+      "unit": "×大腿长", "plane": "冠状面", "role": "变式示例",
+      "groups": [["left_hip", "left_knee", "left_ankle"], ["right_hip", "right_knee", "right_ankle"]],
+      "cameras": {"正侧90": "○", "正面0": "●", "背面180": "◐", "斜前45": "●", "头顶位": "◐"},
+      "columns": {"criterion": true, "injury": true},
+      "ref": {"low": null, "high": 0.08, "dir": "max"},
+      "advice": "fppa", "severity": 2, "computable": true,
+      "desc": "弓步的膝踝对线，与深蹲的膝内扣同一个量，用来演示「新动作只需重填这张表」。"
+    }
+  ]
+}
